@@ -3,6 +3,7 @@
 
 import json
 
+
 class Order:
     def __init__(self, order_id, restaurant_name, amount,
                  delivery_time_minutes, is_delivered):
@@ -33,6 +34,44 @@ class Order:
         )
 
 
+# Function to save records
+def save_records(records, filepath):
+    try:
+        with open(filepath, "w") as file:
+            json.dump([record.to_dict() for record in records],
+                      file, indent=4)
+
+        print("Records saved successfully!")
+
+    except Exception as e:
+        print("Error while saving records:", e)
+
+    finally:
+        print("Operation complete")
+
+
+# Function to load records
+def load_records(filepath):
+    try:
+        with open(filepath, "r") as file:
+            data = json.load(file)
+
+        records = [Order.from_dict(item) for item in data]
+        print("Records loaded successfully!")
+        return records
+
+    except FileNotFoundError:
+        print("File not found. Returning empty list.")
+        return []
+
+    except Exception as e:
+        print("Error while loading records:", e)
+        return []
+
+    finally:
+        print("Operation complete")
+
+
 # Create sample orders
 orders = [
     Order(101, "Spice Garden", 500, 30, True),
@@ -40,33 +79,16 @@ orders = [
     Order(103, "Pizza Palace", 1200, 25, True)
 ]
 
-# Save orders into JSON file
-try:
-    with open("orders.json", "w") as file:
-        json.dump([order.to_dict() for order in orders], file, indent=4)
+# JSON file path
+filepath = "data/processed/records.json"
 
-    print("Orders saved successfully!")
+# Save records
+save_records(orders, filepath)
 
-except (OSError, TypeError) as e:
-    print("Error while saving orders:", e)
+# Load records
+loaded_orders = load_records(filepath)
 
+print("\nLoaded Order Records:")
+for order in loaded_orders:
+    print(order.to_dict())
 
-# Load orders from JSON file
-try:
-    with open("orders.json", "r") as file:
-        data = json.load(file)
-
-    loaded_orders = [Order.from_dict(item) for item in data]
-
-    print("\nLoaded Orders:")
-    for order in loaded_orders:
-        print(order.to_dict())
-
-except FileNotFoundError:
-    print("Error: JSON file not found.")
-
-except (json.JSONDecodeError, KeyError, TypeError) as e:
-    print("Error while loading orders:", e)
-
-except OSError as e:
-    print("File error:", e)

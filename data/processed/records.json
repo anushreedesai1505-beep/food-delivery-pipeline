@@ -1,0 +1,23 @@
+[
+    {
+        "order_id": 101,
+        "restaurant_name": "Spice Garden",
+        "amount": 500,
+        "delivery_time_minutes": 30,
+        "is_delivered": true
+    },
+    {
+        "order_id": 102,
+        "restaurant_name": "Food Hub",
+        "amount": 750,
+        "delivery_time_minutes": 40,
+        "is_delivered": false
+    },
+    {
+        "order_id": 103,
+        "restaurant_name": "Pizza Palace",
+        "amount": 1200,
+        "delivery_time_minutes": 25,
+        "is_delivered": true
+    }
+]
