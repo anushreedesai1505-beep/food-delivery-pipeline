@@ -1,0 +1,21 @@
+mkdir food-delivery-pipeline
+cd food-delivery-pipeline
+git init
+mkdir -p src data/raw data/processed docs tests
+touch src/.gitkeep
+touch data/raw/.gitkeep
+touch data/processed/.gitkeep
+touch docs/.gitkeep
+touch tests/.gitkeep
+git add .
+git commit -m "feat: initialise project structure"
+notepad .gitignore
+notepad README.md
+git add .gitignore README.md
+git commit -m "docs: add README and .gitignore"
+touch notes.log
+touch data/raw/orders_sample.txt
+git status
+git add .gitignore
+git commit -m "fix: add gitignore rules"
+git log --oneline
