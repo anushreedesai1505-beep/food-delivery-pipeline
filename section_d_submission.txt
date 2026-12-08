@@ -1,0 +1,93 @@
+section_d_submission.txt.
+# SECTION D — AI-AUGMENTED LEARNING
+
+## 1. Exact Prompt Given to AI
+
+Write a Python program for a Food Delivery platform that performs the following tasks:
+
+1. Fetch the first 5 records from the API `https://jsonplaceholder.typicode.com/posts?_limit=5` and print each record's ID and title.
+2. Apply a tiered commission to 6 hardcoded order amounts using `map()` and a lambda function. The commission should be 10% for orders up to Rs 200, 15% for orders from Rs 201 to Rs 500, and 20% for orders above Rs 500.
+3. Handle API failure by printing an error message if the status code is not 200.
+4. Save the fetched records to `data/processed/records.json` using `json.dump()` inside a `with open()` block, with an indentation of 2.
+
+
+## 2. AI's Original Code
+
+```python
+import requests
+import json
+
+url = "https://jsonplaceholder.typicode.com/posts?_limit=5"
+
+response = requests.get(url)
+restaurants = response.json()
+
+print("Mock Restaurants:")
+for restaurant in restaurants:
+    print(restaurant["id"], restaurant["title"])
+
+order_amounts = [150, 250, 400, 600, 100, 800]
+
+commissions = list(map(
+    lambda amount: amount * (
+        0.10 if amount <= 200
+        else 0.15 if amount <= 500
+        else 0.20
+    ),
+    order_amounts
+))
+
+print("\nOrder Commissions:")
+for amount, commission in zip(order_amounts, commissions):
+    print(f"Order: Rs {amount}, Commission: Rs {commission}")
+
+with open("data/processed/records.json", "w") as file:
+    json.dump(restaurants, file, indent=2)
+
+print("Records saved successfully.")
+```
+
+## 3. My Corrected Code
+
+```python
+import requests
+import json
+
+url = "https://jsonplaceholder.typicode.com/posts?_limit=5"
+
+response = requests.get(url)
+
+if response.status_code != 200:
+    print("API Error: Failed to fetch restaurant records.")
+    exit()
+
+restaurants = response.json()
+
+print("Mock Restaurants:")
+for restaurant in restaurants:
+    print(restaurant["id"], restaurant["title"])
+
+order_amounts = [150, 250, 400, 600, 100, 800]
+
+commissions = list(map(
+    lambda amount: amount * (
+        0.10 if amount <= 200
+        else 0.15 if amount <= 500
+        else 0.20
+    ),
+    order_amounts
+))
+
+print("\nOrder Commissions:")
+for amount, commission in zip(order_amounts, commissions):
+    print(f"Order: Rs {amount}, Commission: Rs {commission}")
+
+with open("data/processed/records.json", "w") as file:
+    json.dump(restaurants, file, indent=2)
+
+print("Records saved successfully.")
+```
+
+## 4. What I Found and Fixed
+
+The original AI code did not check the API status code before calling `.json()`. If the API returned an error, the program could try to process an unsuccessful response. I added a status code check before fetching the records. If the status code is not 200, the program prints an error message and stops. After making this change, I ran the program and checked that it worked successfully.
