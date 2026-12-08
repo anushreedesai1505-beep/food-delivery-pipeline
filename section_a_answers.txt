@@ -1,0 +1,177 @@
+Question 1: Walk through every stage of the Data Science Lifecycle as it applies to this problem.
+For each stage — Problem Definition, Data Collection, Data Preparation, Exploration, Modelling,
+and Evaluation — state what concrete deliverable that stage produces. Then identify two specific
+stages where Generative AI tools could meaningfully accelerate the work, explain the task they
+would assist with, and describe one risk of relying on AI output without human review at each of
+those stages
+
+ANS:
+     problem definition : the first step towards identifying the bussiness problem which is predicting which restuarant zones
+                        will experience peak demand between 7pm to 9pm the deliverable will be a clearly defined problem statemnet
+                        and project objective.
+
+    Data collection : the team will collect two years of food dilvery order data from spreadsheet including other times
+                    restuarant locations order quantites and customer details the deliverable will be a combined dataset 
+                    containg the required information.
+    
+
+    Data Preparation : the collected data will be cleaned by removing duplicate records handling missing values correcting errors and 
+                    converting data into readable formats . the output will be a clean and organised dataset reaady for analysis
+
+    Exploration : The team will analyse the data to identify patternsand trends peak ordering times across different restaurant zones
+                charts and graph also to understand customer demand . the deliverable will be visual reports showing demand patterns.
+
+    Modelling : a suitbale machine learning model will be trained using historical ordered data to predict which zones will have high demand
+            between 7pm to 9pm . the deliverable will be trianed prediction model
+
+    Evaluation :  Evaluation: The model's predictions will be compared with actual order data to check its accuracy and reliability.
+                 If the results are not satisfactory, the model can be improved. The deliverable will be an evaluation report showing
+                 the model's performance.
+
+    Role of Generative AI:
+    Generative AI can help in the Data Preparation stage by suggesting Python code to clean missing values, remove duplicates and correct inconsistent data. 
+    However, AI-generated code may contain errors, so a human must review and test it before using it.
+    Generative AI can also help in the Exploration stage by suggesting suitable charts, identifying possible trends and explaining 
+    patterns in the data. However, AI may produce incorrect conclusions or misunderstand the data, so the analyst must verify the results before making decisions.
+
+============================================================
+
+Question 2: Explain how a Git branching strategy resolves this coordination problem without
+slowing the team down. Describe the exact sequence of Git commands each team member
+would use — from creating their own branch through to raising a Pull Request and completing a
+reviewed merge. Then describe one realistic merge conflict that could occur in this scenario and
+how you would resolve it.
+
+ANS:
+Git branching strategy : Git branching allows different developers to work on their own tasks without disturbing the main branch. For example, one developer can work on data cleaning, another on reporting and another on order tracking. This helps the team work together while keeping the main branch stable.
+
+Steps to create and merge a branch :
+
+First, download the latest changes using the command:
+git pull origin main
+
+Create a separate branch for your task:
+git checkout -b feature/branch-name
+
+After making the required changes, stage the files:
+git add .
+
+Save the changes using a commit:
+git commit -m "Add feature"
+
+Push the branch to GitHub:
+git push -u origin feature/branch-name
+
+Create a Pull Request on GitHub so other team members can review the code.
+
+After the code is reviewed and approved, merge the Pull Request into the main branch.
+
+Pull Request : A Pull Request allows team members to check the code suggest improvements
+             and approve changes before merging them into the main branch. 
+             This helps maintain code quality and prevents incorrect code from affecting the project.
+
+Merge Conflict : A merge conflict can happen when two developers make changes to the same lines of a shared file.
+                 For example, both developers may edit the same function in a restaurant utility file. Git may not know which change should be kept.
+
+Resolving the conflict : To resolve it, the developer should open the affected file, check both changes and manually select or combine the correct code.
+                         After saving the file, they should use git add . and commit the changes. Then they can push the updated branch and complete the merge after review.
+
+Conclusion : Git branching makes teamwork easier, avoids disturbing the main branch and keeps the project organised. 
+            It also helps developers review and test code before adding it to the main project.
+
+============================================================
+
+Question 3: Design a solution that uses a named function for the calculation logic and applies it
+across the full list using map() with a lambda. Explain why map() is more appropriate here than
+writing a second for loop. Then explain what filter() contributes if the finance team needs only
+the records above a given threshold for an audit, and how functools.reduce() could compute the
+overall total in a single expression,
+
+ANS:
+alculation logic : The team can create a separate function to calculate the commission for each restaurant order. 
+                   The commission amount can depend on the order value. For example, smaller orders may have
+                   a 10% commission, medium orders may have a 15% commission and larger orders may have a 20% commission.
+                   Keeping this calculation inside a function makes the code easier to understand and reuse.
+
+Using map() : The map() function can be used with a lambda function to apply the commission calculation to every order in the list. 
+              It performs the same calculation on each order amount and returns the commission values. This avoids writing a separate for 
+              loop just to calculate the commission for every order.
+
+Using filter() : The filter() function can be used to select only those orders whose amount is above a given commission or order-value limit. 
+                These selected orders can then be checked during an audit. This makes it easier for the team to focus on important or 
+                high-value orders instead of checking every order manually.
+
+Using reduce() : The reduce() function from the functools module can be used to calculate the overall total of all order amounts. 
+                It takes the values from the list and combines them into one final result. This helps calculate the total in a single expression 
+                instead of writing another loop.
+
+Why these functions are useful : Using map(), filter() and reduce() makes the program shorter and more organised. 
+                                 Each function has a different purpose: map() applies calculations, filter() selects records and reduce() combines values into one result.
+                                  These functions also make the code easier to read and maintain.
+
+Conclusion : These Python functions help the team handle restaurant order data more efficiently. 
+             They reduce repeated code and make commission calculation, order checking and total calculation easier.
+
+============================================================
+
+Question 4 : Explain how a base class with inheritance and method overriding cleanly models this.
+What specific runtime problem occurs if someone writes a loop that iterates over a mixed list of
+all user objects and calls the display method on each one — when that method is only defined
+on some subclasses and not on the base class? Then explain how you would redesign the base
+class so the loop never crashes, regardless of which new subclass is added in future.
+
+ANS:
+Inheritance :Inheritance allows a child class to use the properties and methods of a parent class.
+                It helps avoid writing the same code again and again.
+
+Method overriding : A child class can provide its own version of a method from the parent class.
+                      For example, Customer, DeliveryPartner and Admin can display their profiles in different ways.
+
+Runtime issue : If the `display_profile()` method is available only in some child classes, 
+                the program may show an `AttributeError` when the loop tries to call it on an object that does not have this method.
+
+Solution :Define the `display_profile()` method in the parent class so every child class has it.
+          Each child class can override it according to its needs.
+           This allows the loop to call the same method on all user objects without crashing, even when a new subclass is added.
+
+============================================================
+
+Question 5 : Explain what each of these status codes means and what the script must do
+differently in response to each one. Then describe how a try-except-finally block around the
+file-write step would have prevented the corrupted output file — specifically what finally
+guarantees and why it runs even when an exception is raised.
+
+ANS:
+HTTP status codes : Status code 200 means the request was successful, so the program can continue. 
+                    401 means unauthorised access, so the login details or API key should be checked.
+                    429 means too many requests were sent, so the program should wait before trying again. 
+                    500 means there was a server error, so the program should show an error message and handle the failure.
+
+Error handling : A `try-except-finally` block can be used while writing data to a file
+                    The `try` block contains the file operation, and the `except` block handles any error that occurs.
+                     The `finally` block always runs, even if an exception is raised, so it can close the file and perform cleanup.
+                    This helps prevent the file from being left open or incompletely handled. Writing to a temporary file and 
+                    replacing the original only after a successful write can also prevent corrupted output.
+
+============================================================
+
+Question 6 : Explain how you would use Python's re module to validate and extract only the
+correctly formatted entries from this text. Describe the general structure of the regular expression
+pattern you'd use (in words, not just symbols) and explain why re.findall() is more appropriate
+here than re.search(). Then describe one real-world formatting edge case that a naive pattern
+would incorrectly reject or accept.
+
+ANS:
+Regular expressions : Regular expressions, or regex, are used to find patterns in text. 
+                      In Python, the `re` module helps validate and extract correctly formatted phone numbers from customer records.
+
+Pattern structure :The pattern should check for an optional country code, the required number of digits and allowed spaces or hyphens.
+                   It should also make sure that the number is not too short or too long.
+
+re.findall() and re.search() : re.findall() returns all matching phone numbers found in the text,
+                               while re.search() returns only the first match. Therefore, `re.findall()` is more useful when we need to
+                                collect all valid phone numbers from a file.
+
+Edge cases : Some valid phone numbers may contain a country code, spaces or hyphens.
+             A simple pattern that accepts only digits may reject these valid numbers.
+              So, the pattern should allow these formats while still checking that the number is valid.
