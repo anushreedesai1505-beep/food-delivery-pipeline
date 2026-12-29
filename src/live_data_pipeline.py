@@ -2,6 +2,7 @@
 import requests
 import json
 import os
+from functools import reduce
 class Order:
     def __init__(self, order_id, restaurant_name, amount, status):
         self.order_id = order_id
@@ -19,7 +20,6 @@ class Order:
 
 records = []
 
-
 def fetch_restaurants():
     records.clear()
     url = "https://jsonplaceholder.typicode.com/posts?_limit=10"
@@ -30,23 +30,10 @@ def fetch_restaurants():
         if response.status_code == 200:
             data = response.json()
 
-            restaurant_names = [
-                "Pizza Palace",
-                "Burger Point",
-                "Spice Garden",
-                "Royal Dhaba",
-                "Green Leaf Cafe",
-                "Urban Bites",
-                "The Food Hub",
-                "Tasty Treats",
-                "Food Junction",
-                "Cafe Delight"
-            ]
-
             for item in data:
                 order = Order(
                     item["id"],
-                    restaurant_names[item["id"] - 1],
+                    item["title"],
                     0,
                     "Available"
                 )
@@ -115,6 +102,14 @@ def show_commission():
 
     for order, fee in commissions:
         print(order.restaurant_name, "- Commission: Rs.", round(fee, 2))
+
+    total_commission = reduce(
+        lambda total, item: total + item[1],
+        commissions,
+        0
+    )
+
+    print("\nTotal Commission: Rs.", round(total_commission, 2))
 
     print("\nAudit Records (Commission above Rs. 50):")
 
